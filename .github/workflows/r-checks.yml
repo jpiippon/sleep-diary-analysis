@@ -15,12 +15,14 @@ jobs:
     env:
       R_KEEP_PKG_SOURCE: yes
     steps:
-      - uses: actions/checkout@v4
-      - uses: r-lib/actions/setup-r@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           r-version: release
           use-public-rspm: true
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           packages: |
             any::tidyverse
@@ -38,9 +40,11 @@ jobs:
         if: hashFiles('tests/test_reports.R') != ''
         run: Rscript tests/test_reports.R
       - name: Upload synthetic previews
-        if: always() && hashFiles('outputs/synthetic_test_previews/**/*.png') != ''
-        uses: actions/upload-artifact@v4
+        if: success() && hashFiles('outputs/synthetic_test_previews/*.png') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: synthetic-report-previews
-          path: outputs/synthetic_test_previews/
+          path: |
+            outputs/synthetic_test_previews/coffee_figure*.png
+            outputs/synthetic_test_previews/magnesium_figure*.png
           retention-days: 7

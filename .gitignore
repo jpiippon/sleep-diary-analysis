@@ -1,10 +1,26 @@
-# R and RStudio
-/.Rhistory
-/.Rproj.user/
+# Local sessions, credentials, and plots created by R
+.Rhistory
+.Rproj.user/
+.Ruserdata
+.Renviron
+.Renviron.*
+.env
+.env.*
+Rplots.pdf
 
-# Data
+# Private inputs and derived data, including copies outside data/
 /data/raw/
 /data/derived/
+*.[xX][lL][sS]
+*.[xX][lL][sS][xXmMbB]
+*.[cC][sS][vV]
+*.[cC][sS][vV].gz
+*.[tT][sS][vV]
+*.[tT][sS][vV].gz
+*.[rR][dD][sS]
+*.[rR][dD][aA]
+*.[rR][dD][aA][tT][aA]
+*.parquet
 
 # Generated outputs
 /figures/
@@ -13,6 +29,3 @@
 # Archive folder (old code), except explicitly retained files
 /archive/*
 !/archive/07_coffee_impact_analysis.R
-
-# other
-/Rplots.pdf
